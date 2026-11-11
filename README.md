@@ -46,8 +46,7 @@ Se o Vencord já estiver no PC, o script só copia o plugin, recompila e injeta.
 1. Procura o Vencord em pastas comuns (`%USERPROFILE%\Vencord`, Documents, Desktop, Downloads, `source\repos`, `Github`, e uma busca até profundidade 3).
 2. Se não achar, instala Git / Node / pnpm pelo winget (quando faltar) e clona o Vencord em `%USERPROFILE%\Vencord`.
 3. Copia `multiVoice\index.tsx` para `src\userplugins\multiVoice` dentro do Vencord.
-4. Se existir o plugin `completeDiscordQuest` e o Vencord atual não exportar `Toasts`, tenta corrigir o import (backup em `index.tsx.bak`).
-5. Roda `pnpm install` (se ainda não houver `node_modules`), `pnpm build` e `pnpm inject`.
+4. Roda `pnpm install` (se ainda não houver `node_modules`), `pnpm build` e `pnpm inject`.
 
 ---
 
@@ -160,9 +159,6 @@ Confirme que o arquivo está em `Vencord\src\userplugins\multiVoice\index.tsx`, 
 
 **Plugin não funciona depois de atualizar o Discord**  
 Atualizações do Discord às vezes pedem reinjetar o Vencord: `pnpm inject` na pasta do Vencord.
-
-**completeDiscordQuest / Toasts**  
-Se esse plugin existir e o Vencord não exportar `Toasts`, o instalador tenta ajustar o import e guarda backup em `index.tsx.bak`. Só toca nesse plugin.
 
 ---
 

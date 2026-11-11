@@ -40,23 +40,6 @@ New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item (Join-Path $here "multiVoice\index.tsx") $dest -Force
 Write-Host "DiscordUtils instalado."
 
-# 2) ajusta o completeDiscordQuest, se existir e se esta versao do Vencord nao tiver Toasts
-$quest = Join-Path $vc "src\userplugins\completeDiscordQuest\index.tsx"
-$hasToasts = Select-String -Path (Join-Path $vc "src\webpack\common\*.ts") -Pattern "export (const|let|function) Toasts\b" -Quiet
-if ((Test-Path $quest) -and -not $hasToasts) {
-    $utf8 = New-Object System.Text.UTF8Encoding($false)
-    $txt = [IO.File]::ReadAllText($quest)
-    if ($txt -match "\bToasts\b") {
-        Copy-Item $quest "$quest.bak" -Force
-        $txt = $txt -replace '(import \{[^}]*)\bToasts\b([^}]*\} from "@webpack/common")', '$1showToast$2'
-        $txt = $txt -replace 'Toasts\.show\(\{\s*message,\s*id: Toasts\.genId\(\),\s*type: Toasts\.Type\.MESSAGE,?\s*\}\);', 'showToast({ text: message });'
-        [IO.File]::WriteAllText($quest, $txt, $utf8)
-        if ($txt -match "\bToasts\b") { Write-Warning "completeDiscordQuest ainda usa Toasts em algum ponto; revise (backup em index.tsx.bak)." }
-        else { Write-Host "completeDiscordQuest ajustado (backup em index.tsx.bak)." }
-    }
-}
-
-# 3) rebuild
 Push-Location $vc
 try {
     if (-not (Test-Path "node_modules")) { pnpm install }

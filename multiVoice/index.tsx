@@ -5,7 +5,6 @@
  */
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
-import { isPluginEnabled, plugins } from "@api/PluginManager";
 import { addServerListElement, removeServerListElement, ServerListRenderPosition } from "@api/ServerList";
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { Button } from "@components/Button";
@@ -448,15 +447,11 @@ export default definePlugin({
         addServerListElement(ServerListRenderPosition.Above, MuteAll);
         addServerListElement(ServerListRenderPosition.Above, ReadAll);
         addServerListElement(ServerListRenderPosition.Above, Favorites);
-        const readAll = isPluginEnabled("ReadAllNotificationsButton") && (plugins.ReadAllNotificationsButton as any)?.renderReadAllButton;
-        if (readAll) removeServerListElement(ServerListRenderPosition.Above, readAll);
     },
     stop() {
         if (settings.store.muteAllActive) toggleMuteAll();
         removeServerListElement(ServerListRenderPosition.Above, Favorites);
         removeServerListElement(ServerListRenderPosition.Above, ReadAll);
         removeServerListElement(ServerListRenderPosition.Above, MuteAll);
-        const readAll = isPluginEnabled("ReadAllNotificationsButton") && (plugins.ReadAllNotificationsButton as any)?.renderReadAllButton;
-        if (readAll) addServerListElement(ServerListRenderPosition.Above, readAll);
     },
 });
