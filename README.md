@@ -8,11 +8,9 @@
 
 Plugin pro [Vencord](https://github.com/Vendicated/Vencord) com três atalhos na barra de servidores:
 
-| Botão | O que faz |
-|-------|-----------|
-| **Sino** | Silencia notificações de servidores (com exceções) |
-| **Check** | Marca notificações de servidores como lidas (não mexe em DMs) |
-| **Estrela** | Favoritos de canais de voz |
+- **Sino** — silenciar notificações de servidores (com exceções)
+- **Check** — marcar notificações de servidores como lidas (não mexe em DMs)
+- **Estrela** — favoritos de canais de voz
 
 ![Botões do DiscordUtils na barra de servidores](docs/botoes-discordutils.png)
 
