@@ -1,25 +1,31 @@
-# DiscordUtils (Vencord)
+<div align="center">
+  <img alt="Vencord" src="https://img.shields.io/badge/Vencord-plugin-5865F2?style=flat-square&logo=discord&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2F11-0078D4?style=flat-square&logo=windows&logoColor=white" />
+</div>
 
-Plugin para [Vencord](https://github.com/Vendicated/Vencord) com três atalhos na barra de servidores:
+# DiscordUtils
 
-- **Sino** — silenciar notificações de servidores (com exceções)
-- **Check** — marcar notificações de servidores como lidas (não mexe em DMs)
-- **Estrela** — favoritos de canais de voz
+Plugin pro [Vencord](https://github.com/Vendicated/Vencord) com três atalhos na barra de servidores:
+
+| Botão | O que faz |
+|-------|-----------|
+| **Sino** | Silencia notificações de servidores (com exceções) |
+| **Check** | Marca notificações de servidores como lidas (não mexe em DMs) |
+| **Estrela** | Favoritos de canais de voz |
 
 ![Botões do DiscordUtils na barra de servidores](docs/botoes-discordutils.png)
 
 O Discord só permite uma conexão de voz por conta. O plugin troca de canal rápido; não mantém várias conexões abertas ao mesmo tempo.
-
----
 
 ## Requisitos
 
 | Item | Detalhe |
 |------|---------|
 | Sistema | Windows 10 ou 11 |
-| Discord | Cliente desktop (não funciona no Discord no navegador) |
+| Discord | Cliente desktop (não funciona no navegador) |
 | Internet | Necessária na primeira instalação (clone, dependências, build) |
-| winget | Já vem no Windows 10/11 recentes. Usado só se faltar Git, Node.js ou se o Vencord ainda não existir |
+| winget | Já vem no Windows recente. Usado só se faltar Git, Node.js ou o Vencord |
 
 O script de instalação instala automaticamente, se precisar:
 
